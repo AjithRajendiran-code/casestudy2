@@ -14,6 +14,29 @@
 			--orange: #b45309;
 			--card: #fffefb;
 			--stroke: #d7d0c2;
+			--surface: #ffffff;
+			--surface-2: #f5f0e6;
+			--surface-3: #f8f4eb;
+			--overlay: rgba(255, 255, 255, 0.88);
+			--shadow: 0 16px 40px rgba(18, 24, 28, 0.08);
+			--button-hover: #f5f1e8;
+		}
+
+		:root[data-theme="dark"] {
+			--bg-1: #0e1418;
+			--bg-2: #131d23;
+			--ink: #edf4f7;
+			--ink-soft: #b4c2cb;
+			--teal: #56d0c3;
+			--orange: #f4a24b;
+			--card: #162128;
+			--stroke: #2c3941;
+			--surface: #1a2630;
+			--surface-2: #18232b;
+			--surface-3: #20303a;
+			--overlay: rgba(16, 24, 29, 0.9);
+			--shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+			--button-hover: #23313a;
 		}
 
 		* {
@@ -51,7 +74,7 @@
 			background: var(--card);
 			border: 1px solid var(--stroke);
 			border-radius: 18px;
-			box-shadow: 0 16px 40px rgba(18, 24, 28, 0.08);
+			box-shadow: var(--shadow);
 		}
 
 		.copy {
@@ -71,7 +94,7 @@
 			height: 100%;
 			border: 1px solid var(--stroke);
 			border-radius: 12px;
-			background: linear-gradient(160deg, #fffefb, #f5f0e6);
+			background: linear-gradient(160deg, var(--surface), var(--surface-2));
 			padding: 1rem;
 			display: grid;
 			gap: 0.8rem;
@@ -99,7 +122,7 @@
 			border: 1px solid #d8d1c4;
 			border-radius: 10px;
 			padding: 0.65rem;
-			background: #ffffff;
+			background: var(--surface);
 		}
 
 		.v-block strong {
@@ -118,7 +141,7 @@
 			border: 1px solid #d7cfbf;
 			border-radius: 10px;
 			padding: 0.55rem 0.65rem;
-			background: #fff;
+			background: var(--surface);
 			font-size: 0.92rem;
 		}
 
@@ -146,7 +169,7 @@
 		.meter {
 			height: 14px;
 			border-radius: 999px;
-			background: #ece6da;
+			background: var(--surface-2);
 			overflow: hidden;
 		}
 
@@ -168,7 +191,7 @@
 			border: 1px solid #d8cfbf;
 			border-radius: 10px;
 			padding: 0.5rem 0.6rem;
-			background: #fff;
+			background: var(--surface);
 			font-size: 0.9rem;
 		}
 
@@ -265,7 +288,7 @@
 
 		button {
 			border: 1px solid var(--stroke);
-			background: #fff;
+			background: var(--surface);
 			color: var(--ink);
 			padding: 0.55rem 0.9rem;
 			border-radius: 999px;
@@ -274,7 +297,16 @@
 		}
 
 		button:hover {
-			background: #f5f1e8;
+			background: var(--button-hover);
+		}
+
+		button:focus-visible {
+			outline: 2px solid var(--orange);
+			outline-offset: 2px;
+		}
+
+		.theme-toggle {
+			min-width: 7.5rem;
 		}
 
 		.counter {
@@ -284,7 +316,7 @@
 			transform: translateX(-50%);
 			font-size: 0.9rem;
 			color: var(--ink-soft);
-			background: rgba(255, 255, 255, 0.88);
+			background: var(--overlay);
 			padding: 0.3rem 0.7rem;
 			border-radius: 999px;
 			border: 1px solid var(--stroke);
@@ -328,6 +360,9 @@
 	<div class="controls" aria-label="Slide controls">
 		<button id="prev" type="button">Previous</button>
 		<button id="next" type="button">Next</button>
+		<button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+			Dark mode
+		</button>
 	</div>
 	<div id="counter" class="counter">Slide 1 / 7</div>
 
@@ -563,14 +598,32 @@
 	</main>
 
 	<script>
+		const themeKey = "case-study-theme";
 		const deck = document.getElementById("deck");
 		const slides = Array.from(document.querySelectorAll(".slide"));
 		const nav = document.querySelector(".nav");
 		const counter = document.getElementById("counter");
 		const prev = document.getElementById("prev");
 		const next = document.getElementById("next");
+		const themeToggle = document.getElementById("themeToggle");
 
 		let activeIndex = 0;
+		let currentTheme = "light";
+
+		function getPreferredTheme() {
+			const savedTheme = window.localStorage.getItem(themeKey);
+			if (savedTheme === "light" || savedTheme === "dark") {
+				return savedTheme;
+			}
+			return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+		}
+
+		function applyTheme(theme) {
+			currentTheme = theme;
+			document.documentElement.dataset.theme = theme;
+			themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+			themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+		}
 
 		function goToSlide(index) {
 			const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
@@ -613,6 +666,11 @@
 
 		prev.addEventListener("click", () => goToSlide(activeIndex - 1));
 		next.addEventListener("click", () => goToSlide(activeIndex + 1));
+		themeToggle.addEventListener("click", () => {
+			const nextTheme = currentTheme === "dark" ? "light" : "dark";
+			window.localStorage.setItem(themeKey, nextTheme);
+			applyTheme(nextTheme);
+		});
 
 		document.addEventListener("keydown", (event) => {
 			if (event.key === "ArrowDown" || event.key === "PageDown") {
@@ -625,6 +683,7 @@
 			}
 		});
 
+		applyTheme(getPreferredTheme());
 		updateUI(0);
 	</script>
 </body>
