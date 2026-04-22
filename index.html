@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Workday AI Case Study Slides</title>
+	<style>
+		:root {
+			--bg-1: #f6f1e8;
+			--bg-2: #ece7dc;
+			--ink: #1e2a33;
+			--ink-soft: #47535e;
+			--teal: #0f766e;
+			--orange: #b45309;
+			--card: #fffefb;
+			--stroke: #d7d0c2;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+			color: var(--ink);
+			background:
+				radial-gradient(circle at 8% 12%, rgba(15, 118, 110, 0.17), transparent 34%),
+				radial-gradient(circle at 92% 14%, rgba(180, 83, 9, 0.15), transparent 30%),
+				linear-gradient(170deg, var(--bg-1), var(--bg-2));
+			min-height: 100vh;
+		}
+
+		.deck {
+			height: 100vh;
+			overflow-y: auto;
+			scroll-snap-type: y mandatory;
+			scroll-behavior: smooth;
+		}
+
+		.slide {
+			height: 100vh;
+			scroll-snap-align: start;
+			display: grid;
+			grid-template-columns: 1.1fr 0.9fr;
+			gap: 1rem;
+			padding: clamp(1.1rem, 2.5vw, 2.2rem);
+		}
+
+		.panel {
+			background: var(--card);
+			border: 1px solid var(--stroke);
+			border-radius: 18px;
+			box-shadow: 0 16px 40px rgba(18, 24, 28, 0.08);
+		}
+
+		.copy {
+			padding: clamp(1rem, 2vw, 1.8rem);
+			display: grid;
+			align-content: center;
+			gap: 0.7rem;
+		}
+
+		.image {
+			padding: 0.7rem;
+			display: grid;
+			align-content: center;
+		}
+
+		.visual {
+			height: 100%;
+			border: 1px solid var(--stroke);
+			border-radius: 12px;
+			background: linear-gradient(160deg, #fffefb, #f5f0e6);
+			padding: 1rem;
+			display: grid;
+			gap: 0.8rem;
+			align-content: center;
+		}
+
+		.visual h3 {
+			margin: 0;
+			font-size: 1.15rem;
+			color: #20303a;
+		}
+
+		.visual p {
+			margin: 0;
+			font-size: 0.95rem;
+		}
+
+		.v-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0.6rem;
+		}
+
+		.v-block {
+			border: 1px solid #d8d1c4;
+			border-radius: 10px;
+			padding: 0.65rem;
+			background: #ffffff;
+		}
+
+		.v-block strong {
+			display: block;
+			font-size: 0.9rem;
+			color: #0f766e;
+			margin-bottom: 0.25rem;
+		}
+
+		.flow {
+			display: grid;
+			gap: 0.55rem;
+		}
+
+		.flow-step {
+			border: 1px solid #d7cfbf;
+			border-radius: 10px;
+			padding: 0.55rem 0.65rem;
+			background: #fff;
+			font-size: 0.92rem;
+		}
+
+		.flow-step span {
+			display: inline-block;
+			padding: 0.1rem 0.42rem;
+			border-radius: 999px;
+			font-size: 0.75rem;
+			font-weight: 700;
+			margin-right: 0.3rem;
+			background: #e6f4f2;
+			color: #0f766e;
+		}
+
+		.tag-red {
+			background: #fbe8e8;
+			color: #a12727;
+		}
+
+		.tag-orange {
+			background: #ffefd9;
+			color: #9c4f00;
+		}
+
+		.meter {
+			height: 14px;
+			border-radius: 999px;
+			background: #ece6da;
+			overflow: hidden;
+		}
+
+		.meter > div {
+			height: 100%;
+			background: linear-gradient(90deg, #0f766e, #0a4f6a);
+		}
+
+		.meter.alt > div {
+			background: linear-gradient(90deg, #b45309, #964003);
+		}
+
+		.checklist {
+			display: grid;
+			gap: 0.45rem;
+		}
+
+		.check {
+			border: 1px solid #d8cfbf;
+			border-radius: 10px;
+			padding: 0.5rem 0.6rem;
+			background: #fff;
+			font-size: 0.9rem;
+		}
+
+		h1,
+		h2 {
+			margin: 0;
+			line-height: 1.15;
+			text-wrap: balance;
+		}
+
+		h1 {
+			font-size: clamp(1.9rem, 3vw, 3.2rem);
+		}
+
+		h2 {
+			font-size: clamp(1.45rem, 2.2vw, 2.4rem);
+		}
+
+		.kicker {
+			display: inline-block;
+			font-size: 0.77rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			padding: 0.3rem 0.62rem;
+			border-radius: 999px;
+			background: var(--ink);
+			color: #fff;
+			width: fit-content;
+		}
+
+		p,
+		li {
+			color: var(--ink-soft);
+			font-size: clamp(1rem, 1.1vw, 1.22rem);
+			line-height: 1.6;
+		}
+
+		ul {
+			margin: 0.1rem 0 0;
+			padding-left: 1.15rem;
+		}
+
+		.grid-2 {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0.7rem;
+		}
+
+		.mini-card {
+			border: 1px solid var(--stroke);
+			border-radius: 12px;
+			padding: 0.75rem;
+			background: #fff;
+		}
+
+		.mini-card strong {
+			display: block;
+			color: var(--teal);
+			margin-bottom: 0.3rem;
+		}
+
+		.nav {
+			position: fixed;
+			right: 1rem;
+			top: 50%;
+			transform: translateY(-50%);
+			display: grid;
+			gap: 0.45rem;
+			z-index: 40;
+		}
+
+		.dot {
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			border: 1px solid rgba(30, 42, 51, 0.34);
+			background: rgba(255, 255, 255, 0.64);
+			cursor: pointer;
+		}
+
+		.dot.active {
+			background: var(--orange);
+			border-color: var(--orange);
+		}
+
+		.controls {
+			position: fixed;
+			left: 1rem;
+			bottom: 1rem;
+			display: flex;
+			gap: 0.5rem;
+			z-index: 40;
+		}
+
+		button {
+			border: 1px solid var(--stroke);
+			background: #fff;
+			color: var(--ink);
+			padding: 0.55rem 0.9rem;
+			border-radius: 999px;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		button:hover {
+			background: #f5f1e8;
+		}
+
+		.counter {
+			position: fixed;
+			left: 50%;
+			bottom: 1.15rem;
+			transform: translateX(-50%);
+			font-size: 0.9rem;
+			color: var(--ink-soft);
+			background: rgba(255, 255, 255, 0.88);
+			padding: 0.3rem 0.7rem;
+			border-radius: 999px;
+			border: 1px solid var(--stroke);
+		}
+
+		svg {
+			width: 100%;
+			height: auto;
+			display: block;
+			border-radius: 12px;
+		}
+
+		@media (max-width: 900px) {
+			.slide {
+				grid-template-columns: 1fr;
+				height: auto;
+				min-height: 100vh;
+			}
+
+			.copy {
+				order: 2;
+			}
+
+			.image {
+				order: 1;
+			}
+
+			.controls {
+				left: 50%;
+				transform: translateX(-50%);
+			}
+
+			.counter {
+				bottom: 3.9rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<nav class="nav" aria-label="Slide navigation"></nav>
+	<div class="controls" aria-label="Slide controls">
+		<button id="prev" type="button">Previous</button>
+		<button id="next" type="button">Next</button>
+	</div>
+	<div id="counter" class="counter">Slide 1 / 7</div>
+
+	<main id="deck" class="deck">
+		<section class="slide" data-title="Title">
+			<article class="panel copy">
+				<span class="kicker">Case Study Slides</span>
+				<h1>When the Resume Robot Said "No"</h1>
+				<p>
+					A classroom story about the Workday AI discrimination lawsuit,
+					class action risk, and what fair hiring should look like.
+				</p>
+				<p><strong>Date Context:</strong> April 23, 2026</p>
+			</article>
+			<article class="panel image" aria-label="Case overview visual">
+				<div class="visual">
+					<h3>Case Snapshot</h3>
+					<div class="v-grid">
+						<div class="v-block">
+							<strong>Plaintiff</strong>
+							<p>Derek Mobley, applicant age 40+</p>
+						</div>
+						<div class="v-block">
+							<strong>Defendant</strong>
+							<p>Workday AI hiring platform</p>
+						</div>
+						<div class="v-block">
+							<strong>Legal Claim</strong>
+							<p>Age-based disparate impact</p>
+						</div>
+						<div class="v-block">
+							<strong>Court Move</strong>
+							<p>Nationwide class action certified</p>
+						</div>
+					</div>
+				</div>
+			</article>
+		</section>
+
+		<section class="slide" data-title="Derek's Story">
+			<article class="panel copy">
+				<span class="kicker">Slide 2</span>
+				<h2>Derek Keeps Applying, But Never Reaches a Human</h2>
+				<p>
+					Derek Mobley, a Black job seeker over 40, applied to many jobs over several years.
+					He kept getting rejected at the screening stage.
+				</p>
+				<p>
+					His argument: an automated hiring system was acting like a digital gatekeeper,
+					and older applicants were being pushed out unfairly.
+				</p>
+			</article>
+			<article class="panel image" aria-label="Application pipeline visual">
+				<div class="visual">
+					<h3>Application Pipeline Problem</h3>
+					<div class="flow">
+						<div class="flow-step"><span>Step 1</span> Candidate submits application</div>
+						<div class="flow-step"><span>Step 2</span> AI scoring and recommendation</div>
+						<div class="flow-step"><span class="tag-red">Issue</span> Older applicants filtered out at screening</div>
+						<div class="flow-step"><span class="tag-orange">Result</span> No interview despite qualifications</div>
+					</div>
+					<p>Core complaint: the automated gatekeeper blocked access to human review.</p>
+				</div>
+			</article>
+		</section>
+
+		<section class="slide" data-title="Class Action">
+			<article class="panel copy">
+				<span class="kicker">Slide 3</span>
+				<h2>The Big Court Twist: Nationwide Class Action</h2>
+				<p>
+					A federal judge allowed the case to continue and certified it as a class action.
+					That means many similarly affected job seekers may be represented in one lawsuit.
+				</p>
+				<p>
+					The central question is shared: did this hiring technology produce unfair outcomes
+					for applicants age 40 and older?
+				</p>
+			</article>
+			<article class="panel image" aria-label="Class action visual">
+				<div class="visual">
+					<h3>Why Class Action Matters</h3>
+					<div class="v-grid">
+						<div class="v-block">
+							<strong>Before</strong>
+							<p>One person sues alone.</p>
+						</div>
+						<div class="v-block">
+							<strong>After Certification</strong>
+							<p>Many similar applicants can join.</p>
+						</div>
+					</div>
+					<div class="flow">
+						<div class="flow-step"><span>Common Question</span> Does the same AI tool cause age-based harm?</div>
+						<div class="flow-step"><span>Court Impact</span> Greater legal exposure and higher damages risk</div>
+					</div>
+				</div>
+			</article>
+		</section>
+
+		<section class="slide" data-title="Liability">
+			<article class="panel copy">
+				<span class="kicker">Slide 4</span>
+				<h2>Why This Changes AI Hiring Liability</h2>
+				<div class="grid-2">
+					<div class="mini-card">
+						<strong>Vendors at Risk</strong>
+						<p>Software providers can be challenged if their tools influence who gets screened out.</p>
+					</div>
+					<div class="mini-card">
+						<strong>Employers at Risk</strong>
+						<p>Companies still own hiring outcomes, even when automation is involved.</p>
+					</div>
+				</div>
+				<p>
+					Main lesson: "the algorithm chose" is not a complete legal defense.
+				</p>
+			</article>
+			<article class="panel image" aria-label="Liability matrix visual">
+				<div class="visual">
+					<h3>Shared Liability Matrix</h3>
+					<div class="v-grid">
+						<div class="v-block">
+							<strong>AI Vendor Duties</strong>
+							<p>Model testing, documentation, explainability support.</p>
+						</div>
+						<div class="v-block">
+							<strong>Employer Duties</strong>
+							<p>Selection criteria, human oversight, lawful outcomes.</p>
+						</div>
+					</div>
+					<div class="flow-step"><span>Key Rule</span> Responsibility follows impact, not just who wrote the code.</div>
+				</div>
+			</article>
+		</section>
+
+		<section class="slide" data-title="Bias Prevention">
+			<article class="panel copy">
+				<span class="kicker">Slide 5</span>
+				<h2>How Employers Can Prevent Algorithmic Bias</h2>
+				<ul>
+					<li>Run regular bias audits and request vendor test reports.</li>
+					<li>Keep human review in the loop for final hiring decisions.</li>
+					<li>Monitor outcomes by protected groups (age, race, gender).</li>
+					<li>Document why candidates were advanced or rejected.</li>
+					<li>Set up an AI governance policy with ownership and accountability.</li>
+				</ul>
+			</article>
+			<article class="panel image" aria-label="Bias audit framework visual">
+				<div class="visual">
+					<h3>Bias Audit Framework</h3>
+					<div class="checklist">
+						<div class="check">Check 1: Ask vendor for validation and adverse impact tests.</div>
+						<div class="check">Check 2: Compare pass rates across age groups.</div>
+						<div class="check">Check 3: Review random rejected applications manually.</div>
+						<div class="check">Check 4: Record every override and correction decision.</div>
+						<div class="check">Check 5: Re-test monthly after model updates.</div>
+					</div>
+				</div>
+			</article>
+		</section>
+
+		<section class="slide" data-title="Disparate Impact">
+			<article class="panel copy">
+				<span class="kicker">Slide 6</span>
+				<h2>Disparate Impact, In Student Language</h2>
+				<p>
+					This legal theory looks at <strong>results</strong>, not just intentions.
+				</p>
+				<p>
+					If one protected group is consistently filtered out at a much higher rate,
+					the system may be unlawful even without explicit bias in the code.
+				</p>
+				<p>
+					Think of it as: "No bad intent" does not erase "bad impact."
+				</p>
+			</article>
+			<article class="panel image" aria-label="Disparate impact outcomes visual">
+				<div class="visual">
+					<h3>Example Outcome Pattern</h3>
+					<div class="v-block">
+						<strong>Applicants under 40 pass screening</strong>
+						<div class="meter"><div style="width: 74%"></div></div>
+						<p>Pass rate: 74%</p>
+					</div>
+					<div class="v-block">
+						<strong>Applicants age 40+ pass screening</strong>
+						<div class="meter alt"><div style="width: 49%"></div></div>
+						<p>Pass rate: 49%</p>
+					</div>
+					<div class="flow-step"><span>Interpretation</span> A persistent gap can trigger disparate impact scrutiny.</div>
+				</div>
+			</article>
+		</section>
+
+		<section class="slide" data-title="Discussion">
+			<article class="panel copy">
+				<span class="kicker">Slide 7</span>
+				<h2>Discussion Prompts for Students</h2>
+				<ul>
+					<li>Who should be responsible when AI harms applicants: vendor, employer, or both?</li>
+					<li>What evidence should a company show to prove fair hiring with AI?</li>
+					<li>Can efficiency ever justify reduced transparency in hiring decisions?</li>
+				</ul>
+				<p>
+					Final moral: faster hiring is useful, but fair hiring is non-negotiable.
+				</p>
+			</article>
+			<article class="panel image" aria-label="Classroom recap visual">
+				<div class="visual">
+					<h3>Classroom Recap Board</h3>
+					<div class="v-grid">
+						<div class="v-block">
+							<strong>Legal Concept</strong>
+							<p>Disparate impact = unfair results, even without intent.</p>
+						</div>
+						<div class="v-block">
+							<strong>Business Lesson</strong>
+							<p>AI speed must include fairness controls and audits.</p>
+						</div>
+						<div class="v-block">
+							<strong>Risk Trend</strong>
+							<p>Courts are becoming key regulators of workplace AI.</p>
+						</div>
+						<div class="v-block">
+							<strong>Student Challenge</strong>
+							<p>Design one fair AI hiring policy in 5 bullet points.</p>
+						</div>
+					</div>
+				</div>
+			</article>
+		</section>
+	</main>
+
+	<script>
+		const deck = document.getElementById("deck");
+		const slides = Array.from(document.querySelectorAll(".slide"));
+		const nav = document.querySelector(".nav");
+		const counter = document.getElementById("counter");
+		const prev = document.getElementById("prev");
+		const next = document.getElementById("next");
+
+		let activeIndex = 0;
+
+		function goToSlide(index) {
+			const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
+			slides[safeIndex].scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+
+		function updateUI(index) {
+			activeIndex = index;
+			const dots = Array.from(document.querySelectorAll(".dot"));
+			dots.forEach((dot, dotIndex) => {
+				dot.classList.toggle("active", dotIndex === index);
+			});
+			counter.textContent = `Slide ${index + 1} / ${slides.length}`;
+		}
+
+		slides.forEach((slide, index) => {
+			const dot = document.createElement("button");
+			dot.type = "button";
+			dot.className = "dot";
+			dot.setAttribute("aria-label", `Go to slide ${index + 1}: ${slide.dataset.title}`);
+			dot.addEventListener("click", () => goToSlide(index));
+			nav.appendChild(dot);
+		});
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						const index = slides.indexOf(entry.target);
+						if (index !== -1) {
+							updateUI(index);
+						}
+					}
+				});
+			},
+			{ root: deck, threshold: 0.6 }
+		);
+
+		slides.forEach((slide) => observer.observe(slide));
+
+		prev.addEventListener("click", () => goToSlide(activeIndex - 1));
+		next.addEventListener("click", () => goToSlide(activeIndex + 1));
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "ArrowDown" || event.key === "PageDown") {
+				event.preventDefault();
+				goToSlide(activeIndex + 1);
+			}
+			if (event.key === "ArrowUp" || event.key === "PageUp") {
+				event.preventDefault();
+				goToSlide(activeIndex - 1);
+			}
+		});
+
+		updateUI(0);
+	</script>
+</body>
+</html>
